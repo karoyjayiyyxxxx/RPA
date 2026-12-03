@@ -21,12 +21,22 @@
  📂 專案架構 (Project Structure)
 為了讓腳本正確執行，請確保檔案目錄結構如下：
 ```text
-Project/
-├── main.py            主程式碼 (包含 error_handler 與 rpa_ws 類別)
-├── RPA/
-│   └── E1030/         存放樣板圖片的資料夾
-│       ├── 1.jpg      步驟 1 要點擊的按鈕截圖
-│       ├── 2.jpg      步驟 2 要點擊的按鈕截圖
-│       └── ...        依此類推
+RPA/
+├── 123/
+│   ├── _123.py        主程式碼 (包含 error_handler 與 rpa_ws 類別)
+│   └── RPA/
+│       └── E1030/     存放樣板圖片的資料夾
+│           ├── 1.jpg  步驟 1 要點擊的按鈕截圖
+│           ├── 2.jpg  步驟 2 要點擊的按鈕截圖
+│           └── ...    依此類推
+├── requirements.txt
 └── README.md
+```
 
+ ▶️ 使用方式 (Usage)
+```bash
+pip install -r requirements.txt
+cd 123
+python _123.py
+```
+程式會從 `RPA/E1030/1.jpg` 開始依序比對，所以要在 `123/` 資料夾裡執行。要換成其他流程，只要新增一個資料夾放按鈕截圖，並修改 `_123.py` 裡的 `folder` 路徑即可。
